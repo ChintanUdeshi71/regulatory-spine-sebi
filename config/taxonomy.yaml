@@ -1,0 +1,87 @@
+# =====================================================================
+# CONTROLLED VOCABULARY for obligation extraction.
+#
+# This is the SEBI equivalent of RegLens's indicators.yaml: the fixed
+# set of categories the maker must map an obligation into. Keeping it in
+# YAML (not code) is what makes the "no hard-coding" claim honest —
+# extending to a new participant or corpus is an edit here, not a rewrite.
+#
+# Every value here maps to an enum in spine/schema.py. The two must agree.
+# =====================================================================
+
+# --- Obligation levels (SPEC Part 4) ---
+# The level decides how an obligation is proven and how a gap is detected.
+obligation_levels:
+  entity:       Standing state of the firm (e.g. appoint a compliance officer).
+  transaction:  Fires once per event (e.g. auto-pledge unpaid securities).
+  periodic:     Recurs on a calendar (e.g. half-yearly report).
+
+# --- Obligation types (what kind of duty it is) ---
+obligation_types:
+  - disclosure
+  - operational
+  - risk_management
+  - reporting
+  - governance
+
+# --- Participant categories (SPEC Part 5) ---
+# The prototype populates stock_broker; the rest are listed to show the
+# schema is participant-agnostic and ready for other intermediaries.
+participant_categories:
+  - stock_broker
+  - clearing_member
+  - depository_participant
+  - investment_adviser
+  - research_analyst
+  - mutual_fund_amc
+  - portfolio_manager
+  - merchant_banker
+
+# --- Market segments (for applicability scoping) ---
+segments:
+  - cash
+  - equity_derivatives
+  - currency_derivatives
+  - commodity_derivatives
+  - debt
+  - electronic_gold_receipt
+  - execution_only_platform
+
+# --- Instrument types and their legal-force rank (SPEC Part 1) ---
+# Lower rank number = higher legal force. Used by the precedence rule.
+instrument_ranks:
+  act: 1
+  rules: 2
+  regulation: 3
+  notification: 4
+  master_circular: 5
+  circular: 6
+  guideline: 7
+
+# --- Supersession types (SPEC Part 3) ---
+# How one version of an obligation replaces another over time.
+supersession_types:
+  - supersede_document
+  - rescind
+  - repeal
+  - withdraw
+  - amend
+  - substitute
+  - replace
+  - insert
+  - omit
+  - add_proviso
+  - add_explanation
+  - split
+  - merge
+  - extend_applicability
+  - restrict_applicability
+  - change_effective_date
+  - revive
+
+# --- Effective-date resolution states (SPEC Part 2) ---
+# Real SEBI amendments do not always give a plain calendar date.
+valid_from_states:
+  resolved:             A known calendar date.
+  relative_unresolved:  "N months from issuance" — computable.
+  conditional_pending:  Waits on a third-party event (e.g. exchange guidelines).

@@ -1,0 +1,128 @@
+{
+  "corpus": {
+    "master_circular": {
+      "id": "MC-SB-2025",
+      "type": "master_circular",
+      "branch": "normative",
+      "rank": 5,
+      "title": "Master Circular for Stock Brokers",
+      "ref": "SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/90",
+      "issue_date": "2025-06-17",
+      "hash": "9f3ac21e4b"
+    },
+    "amendment": {
+      "id": "CIR-CUSPA",
+      "type": "circular",
+      "branch": "normative",
+      "rank": 6,
+      "title": "Handling of Client's Unpaid Securities (CUSPA)",
+      "ref": "HO/38/11/(9)2026-MIRSD-POD/I/15382/2026",
+      "issue_date": "2026-07-03",
+      "hash": "4b90e7c210",
+      "enabling_provision": "s.11(1) SEBI Act 1992; Reg 50 Stock Brokers Regs 2026; Reg 51 SECC 2018; Reg 97 Depositories Regs 2018"
+    },
+    "regulation": {
+      "id": "REG-SB-2026",
+      "type": "regulation",
+      "branch": "normative",
+      "rank": 3,
+      "title": "SEBI (Stock Brokers) Regulations, 2026",
+      "ref": "SEBI/LAD-NRO/GN/2026/291",
+      "issue_date": "2026-01-07",
+      "hash": "a1c0d5f8"
+    }
+  },
+  "old_version": {
+    "clause": "46",
+    "level": "transaction",
+    "party": "Trading Member",
+    "action": "Handle client securities per the 2019/2022 framework (pre-CUSPA)",
+    "condition": null,
+    "evidence": "handling records",
+    "plain": "The older process for handling clients' unpaid shares, before CUSPA.",
+    "snippet": "Handling of Client's Securities",
+    "confidence": 0.9
+  },
+  "obligations": [
+    {
+      "clause": "46.1",
+      "level": "transaction",
+      "party": "Trading Member",
+      "action": "For trades not under margin trading facility, auto-pledge unpaid securities to a CUSPA account with reason 'unpaid'",
+      "condition": "trades not covered under margin trading facility (MTF)",
+      "evidence": "CUSPA pledge record",
+      "plain": "When a client hasn't fully paid for shares, move those shares into a special CUSPA account.",
+      "snippet": "creation of an auto-pledge",
+      "confidence": 0.96
+    },
+    {
+      "clause": "46.2",
+      "level": "transaction",
+      "party": "Trading Member",
+      "action": "After creating the pledge, send email/SMS informing the client of their funds obligation and the TM's right to sell",
+      "condition": null,
+      "evidence": "client communication log (email/SMS)",
+      "plain": "Tell the client, by email or SMS, that they owe money and you can sell the shares if they don't pay.",
+      "snippet": "a communication (email / SMS) shall be sent",
+      "confidence": 0.95
+    },
+    {
+      "clause": "46.3",
+      "level": "entity",
+      "party": "Trading Member",
+      "action": "Formulate and maintain a policy for handling unpaid securities and communicate it to all clients before implementation",
+      "condition": null,
+      "evidence": "written unpaid-securities policy",
+      "plain": "Have a written policy for handling unpaid shares, and share it with clients.",
+      "snippet": "shall formulate and maintain a policy",
+      "confidence": 0.94
+    },
+    {
+      "clause": "46.8",
+      "level": "transaction",
+      "party": "Trading Member",
+      "action": "If the client fails to pay within the prescribed timeline, invoke the pledge and liquidate, giving reasonable notice first",
+      "condition": "client fails to meet payment obligation within prescribed timeline",
+      "evidence": "invocation notice + liquidation record",
+      "plain": "If the client still hasn't paid in time, you can sell the shares \u2014 but give them notice first.",
+      "snippet": "invoke the pledge and liquidate the unpaid securities",
+      "confidence": 0.93
+    },
+    {
+      "clause": "46.10",
+      "level": "transaction",
+      "party": "Depository",
+      "action": "Auto-release the pledge at end of sixth trading day after pay-out if neither invoked nor released within five trading days",
+      "condition": "pledge neither invoked nor released within five trading days",
+      "evidence": "auto-release system log",
+      "plain": "If nothing happens within five days, the system automatically frees the shares on the sixth day.",
+      "snippet": "automatically released by the depositories",
+      "confidence": 0.95
+    },
+    {
+      "clause": "46.11",
+      "level": "transaction",
+      "party": "Trading Member",
+      "action": "Do not further pledge or transfer CUSPA-pledged securities to banks/NBFCs for raising funds",
+      "condition": null,
+      "evidence": "pledge register showing no onward pledging",
+      "plain": "You cannot use the client's unpaid shares as collateral to borrow money.",
+      "snippet": "shall not be permitted to be pledged/transferred to Banks/NBFCs",
+      "confidence": 0.94
+    }
+  ],
+  "effective_dates": {
+    "46.1-46.11": {
+      "basis": "conditional",
+      "state": "conditional_pending",
+      "condition": "three months after exchanges issue operational guidelines",
+      "trigger_status": "pending"
+    },
+    "46.12-46.14": {
+      "basis": "relative",
+      "state": "relative_unresolved",
+      "condition": "six months from circular issuance (03 Jul 2026)",
+      "resolves_to": "2027-01-03"
+    }
+  }
+}

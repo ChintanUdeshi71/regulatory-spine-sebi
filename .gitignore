@@ -1,0 +1,15 @@
+# secrets — NEVER commit
+.env
+
+# python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# generated graph db (rebuilds on launch)
+data/graph/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

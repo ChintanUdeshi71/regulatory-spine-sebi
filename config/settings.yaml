@@ -1,0 +1,34 @@
+# =====================================================================
+# Application settings — change models, thresholds, and paths here
+# without touching code. Mirrors the RegLens settings pattern so the
+# maker/checker conventions carry over.
+# =====================================================================
+
+# --- The two AI roles (maker drafts, checker verifies) ---
+# A single OpenRouter key fronts both models. Swap to any OpenRouter
+# model id without code changes.
+maker_provider: openrouter
+maker_model: deepseek/deepseek-chat-v3.2      # cheap, extraction-grade drafting
+checker_provider: openrouter
+checker_model: anthropic/claude-sonnet-4      # stronger, verifies against source
+
+# --- The human-in-the-loop gate ---
+# Any extraction whose confidence is below this threshold is NOT auto-
+# approved; it is held in the review queue for a human. This is the
+# accuracy + human-in-the-loop guarantee from SPEC Part 6.
+escalation_confidence_threshold: 0.80
+
+# --- Generation controls (kept tight to control cost) ---
+maker_temperature: 0.0        # deterministic drafting for stable runs
+maker_max_tokens: 2048        # room for one obligation as minified JSON
+checker_max_tokens: 2000      # checker returns a short JSON verdict only
+
+# --- Graph backend ---
+# 'kuzu' is embedded and self-contained (no server) — used for the demo.
+# 'neo4j' is supported for production scale; the Cypher is written to run
+# on either (SPEC Part 11, modularity).
+graph_backend: kuzu
+graph_path: data/graph/spine.kuzu
+
+# --- Where pre-extracted obligations live (review mode, no key needed) ---
+prebuilt_dir: data/prebuilt
